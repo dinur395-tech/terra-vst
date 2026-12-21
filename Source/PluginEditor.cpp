@@ -213,7 +213,7 @@ void TerraAudioProcessorEditor::paintListBoxItem (int row, juce::Graphics& g, in
         g.fillRect (bounds.getX(), bounds.getY() + 3.0f, 3.0f, bounds.getHeight() - 6.0f);
     }
     g.setColour (isCurrent ? textMain : textDim);
-    g.setFont (juce::Font (13.0f * (float) height / 24.0f));
+    g.setFont (juce::Font (12.0f * (float) height / 24.0f));
     g.drawText (preset.name, bounds.reduced (10.0f, 0.0f).withTrimmedRight (64.0f),
                 juce::Justification::centredLeft);
     g.setColour (isCurrent ? emerald : textDim.withAlpha (0.7f));
@@ -359,7 +359,7 @@ void TerraAudioProcessorEditor::paint (juce::Graphics& g)
         g.setFont (juce::Font (10.0f, juce::Font::bold));
         g.drawText ("CURRENT PRESET", box.reduced (16.0f, 8.0f), juce::Justification::topLeft);
         g.setColour (textMain);
-        g.setFont (juce::Font (26.0f, juce::Font::bold));
+        g.setFont (juce::Font (preset.name.size() > 24 ? 19.0f : 26.0f, juce::Font::bold));
         g.drawText (preset.name, box.reduced (16.0f, 0.0f).withTrimmedTop (24.0f),
                     juce::Justification::topLeft);
         g.setFont (juce::Font (12.0f));
@@ -368,7 +368,8 @@ void TerraAudioProcessorEditor::paint (juce::Graphics& g)
                     juce::Justification::topLeft);
         g.setColour (emerald);
         g.drawText (juce::String (TerraAudioProcessor::categoryName (preset.category))
-                        + "  -  1024 PRESETS",
+                        + "  -  " + TerraAudioProcessor::subEngineName (preset.category, preset.subEngine)
+                        + "  -  1024 SOUNDS",
                     box.reduced (16.0f, 0.0f).withTrimmedTop (56.0f).withTrimmedLeft (86.0f),
                     juce::Justification::topLeft);
     }
